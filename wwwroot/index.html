@@ -2,86 +2,36 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Лунный календарь</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 600px;
-            margin: 20px auto;
-            padding: 0 16px;
-            color: #222;
-        }
-
-        h1 {
-            color: #2a3262;
-        }
-
-        h2 {
-            text-transform: capitalize;
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-        }
-
-        th, td {
-            border: 1px solid #aaa;
-            padding: 6px 10px;
-            text-align: left;
-        }
-
-        th {
-            background: #e4e6f5;
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Лунный календарь</h1>
+    <div class="wrap">
+        <h1>Лунный календарь</h1>
+        <p class="lead">Фазы Луны и знак зодиака, в котором находится Луна. Время московское.</p>
+        
 
+        <section class="today" id="today"></section>
 
-    <h2>Главные фазы</h2>
-    <ul id="mainPhases"></ul>
+        <h2>Главные фазы</h2>
+        <ul class="phases" id="mainPhases"></ul>
 
-    <h2 id="monthTitle"></h2>
-    <table>
-        <thead>
-            <tr><th>День</th><th>Фаза Луны</th><th>Знак зодиака</th></tr>
-        </thead>
-        <tbody id="days"></tbody>
-    </table>
+        <h2 id="monthTitle"></h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>День</th><th>Фаза Луны</th><th>Знак зодиака</th></tr>
+                </thead>
+                <tbody id="days"></tbody>
+            </table>
+        </div>
+    </div>
 
-    <script>
-
-    var now = new Date();
-    var url = '/api/moon/month/' + now.getFullYear() + '/' + (now.getMonth() + 1);
-
-    fetch(url)
-      .then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
-      .then(function (month) {
-
-
-        var monthName = new Date(month.year, month.month - 1, 1).toLocaleDateString('ru-RU', { month: 'long' });
-        document.getElementById('monthTitle').textContent = monthName + ' ' + month.year;
-
-        var phases = '';
-        month.mainPhases.forEach(function (p) {
-          var time = new Date(p.timeUtc).toLocaleString('ru-RU', {
-            day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
-          });
-          phases += '<li>' + p.name + ' – ' + time + '</li>';
-        });
-        document.getElementById('mainPhases').innerHTML = phases;
-
-        var rows = '';
-        month.days.forEach(function (d) {
-          rows += '<tr><td>' + Number(d.date.slice(8)) + '</td><td>' + d.phaseName + '</td><td>' + d.sign + '</td></tr>';
-        });
-        document.getElementById('days').innerHTML = rows;
-      });
-    </script>
+  
+    <script src="js/api.js"></script>
+    <script src="js/moon.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
