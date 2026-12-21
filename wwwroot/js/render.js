@@ -25,7 +25,7 @@ function showToday(day, date) {
 
 function showMainPhases(phases) {
     var html = '';
-    phases.forEach(function (phase) {
+    phases.forEach((phase) => {
         var time = new Date(phase.timeUtc).toLocaleString('ru-RU', {
             day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Moscow'
         });
